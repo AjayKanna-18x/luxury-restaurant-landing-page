@@ -1,0 +1,457 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #F8F6F1;
+  --stone: #E8E2D8;
+  --espresso: #2A211C;
+  --champagne: #DCCBB0;
+  --copper: #B67C52;
+  --charcoal: #1A1A1A;
+  --copper-light: #C8956E;
+  --ivory-dark: #EDE9E1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--espresso);
+  font-family: 'Manrope', 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--charcoal); }
+::-webkit-scrollbar-thumb { background: var(--copper); border-radius: 4px; }
+
+/* Typography Utilities */
+.font-cormorant { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-playfair { font-family: 'Playfair Display', Georgia, serif; }
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-manrope { font-family: 'Manrope', sans-serif; }
+
+/* Glass */
+.glass-dark {
+  background: rgba(26, 26, 26, 0.5);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(182, 124, 82, 0.12);
+}
+
+.glass-light {
+  background: rgba(248, 246, 241, 0.7);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border: 1px solid rgba(220, 203, 176, 0.3);
+}
+
+/* Particle animation */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+/* Cursor */
+.cursor-dot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--copper);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s, background 0.3s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--copper);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: width 0.35s, height 0.35s, border-color 0.3s, opacity 0.3s, background-color 0.3s;
+}
+
+.cursor-label {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99997;
+  transform: translate(-50%, -50%);
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Swiper */
+.swiper-pagination-bullet {
+  background: var(--copper) !important;
+  opacity: 0.3 !important;
+  width: 8px !important;
+  height: 8px !important;
+  transition: all 0.4s ease !important;
+  border-radius: 50% !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1 !important;
+  width: 32px !important;
+  border-radius: 4px !important;
+}
+
+.testimonial-pagination {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+/* Image zoom container */
+.img-zoom-container { overflow: hidden; }
+.img-zoom-container img {
+  transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.img-zoom-container:hover img { transform: scale(1.06); }
+
+/* Selection */
+::selection {
+  background: rgba(182, 124, 82, 0.35);
+  color: #2A211C;
+}
+
+/* Mobile cursor off */
+@media (max-width: 768px) {
+  body { cursor: auto; }
+  .cursor-dot, .cursor-ring, .cursor-label { display: none; }
+}
+
+/* Loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: var(--espresso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* Lightbox */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 26, 26, 0.94);
+  z-index: 99990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(20px);
+}
+
+/* Form fields dark */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(0.5) hue-rotate(350deg);
+}
+
+/* Smooth scrolling sections */
+section { will-change: auto; }
+
+/* Masonry */
+.masonry-grid { columns: 3; column-gap: 20px; }
+.masonry-item { break-inside: avoid; margin-bottom: 20px; }
+@media (max-width: 768px) { .masonry-grid { columns: 2; column-gap: 12px; } }
+@media (max-width: 480px) { .masonry-grid { columns: 1; } }
+
+/* Reservation section refinement */
+.reservation-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.reservation-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(182,124,82,0.12), transparent 28%),
+              linear-gradient(180deg, rgba(26,26,26,0.92), rgba(26,26,26,0.75));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reservation-bg-image {
+  filter: saturate(0.55) blur(0.2px);
+}
+
+.reservation-header,
+.reservation-card,
+.reservation-info-card,
+.reservation-selected-detail {
+  position: relative;
+  z-index: 2;
+}
+
+.reservation-small-label {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: #B67C52;
+  text-transform: uppercase;
+}
+
+.reservation-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  margin: 0 auto;
+}
+
+.reservation-title-highlight {
+  display: inline-block;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #B67C52, #DCCBB0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.reservation-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(220,203,176,0.55);
+  line-height: 1.6;
+}
+
+.reservation-card {
+  background: rgba(248,246,241,0.04);
+  border: 1px solid rgba(220,203,176,0.12);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+  border-radius: 28px;
+}
+
+.reservation-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.reservation-panel-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: #DCCBB0;
+  font-weight: 300;
+}
+
+.reservation-key-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: rgba(220,203,176,0.6);
+  text-transform: uppercase;
+}
+
+.reservation-selected-detail {
+  background: rgba(182,124,82,0.08);
+  border: 1px solid rgba(182,124,82,0.16);
+  border-radius: 20px;
+}
+
+.reservation-selected-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: #DCCBB0;
+  font-weight: 300;
+}
+
+.reservation-selected-badge {
+  font-family: 'Manrope', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: #B67C52;
+  text-transform: uppercase;
+}
+
+.reservation-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.reservation-info-card {
+  background: rgba(248,246,241,0.02);
+  border: 1px solid rgba(220,203,176,0.08);
+  border-radius: 22px;
+  min-height: 120px;
+}
+
+.reservation-info-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: #B67C52;
+  margin-bottom: 0.65rem;
+}
+
+.reservation-info-body {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  color: rgba(220,203,176,0.38);
+  white-space: pre-line;
+}
+
+.reservation-stepper {
+  align-items: center;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.step-circle {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(220,203,176,0.15);
+  background: rgba(220,203,176,0.05);
+  color: rgba(220,203,176,0.5);
+  font-family: 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  transition: all 0.25s ease;
+}
+
+.step-circle.active {
+  background: linear-gradient(135deg, #B67C52, #C8956E);
+  border-color: #B67C52;
+  color: #F8F6F1;
+}
+
+.step-label {
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(220,203,176,0.35);
+  transition: color 0.25s ease;
+}
+
+.step-label.active {
+  color: #DCCBB0;
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  margin: 0 1rem;
+  background: rgba(220,203,176,0.08);
+}
+
+.step-line.active {
+  background: rgba(182,124,82,0.35);
+}
+
+.reservation-cta {
+  background: linear-gradient(135deg, #B67C52, #C8956E);
+  border: none;
+  color: #F8F6F1;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 500;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  box-shadow: 0 20px 35px rgba(182,124,82,0.18);
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reservation-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.reservation-secondary-btn {
+  border: 1px solid rgba(220,203,176,0.15);
+  color: rgba(220,203,176,0.78);
+  background: rgba(248,246,241,0.035);
+  font-family: 'Manrope', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.reservation-secondary-btn:hover {
+  color: #F8F6F1;
+  border-color: rgba(220,203,176,0.28);
+  background: rgba(220,203,176,0.06);
+}
+
+.reservation-input {
+  background: rgba(248,246,241,0.035);
+  border-radius: 16px;
+}
+
+.reservation-input:focus {
+  background: rgba(248,246,241,0.08);
+}
+
+@media (max-width: 1024px) {
+  .reservation-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .step-line {
+    display: none;
+  }
+
+  .reservation-stepper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+}
